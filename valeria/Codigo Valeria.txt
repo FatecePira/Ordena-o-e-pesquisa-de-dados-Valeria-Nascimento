@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Testando Ordenação</title>
+</head>
+<body>
+<script>
+// ---------- SELECTION SORT (ordem crescente) ----------
+function selectionSort(arr) {
+    var vetor = arr.slice(); // copia do array
+    console.log("\n--- Selection Sort (Crescente) ---");
+    console.log("Vetor inicial: [" + vetor.join(", ") + "]");
+
+    for (var i = 0; i < vetor.length - 1; i++) {
+        var minIndex = i;
+        for (var j = i + 1; j < vetor.length; j++) {
+            if (vetor[j] < vetor[minIndex]) {
+                minIndex = j;
+            }
+        }
+        if (minIndex !== i) {
+            var tmp = vetor[i];
+            vetor[i] = vetor[minIndex];
+            vetor[minIndex] = tmp;
+            console.log("Troca: [" + vetor.join(", ") + "]");
+        }
+    }
+    console.log("Resultado final: [" + vetor.join(", ") + "]");
+    return vetor;
+}
+
+// ---------- INSERTION SORT (ordem decrescente) ----------
+function insertionSort(arr) {
+    var vetor = arr.slice(); // copia do array
+    console.log("\n--- Insertion Sort (Decrescente) ---");
+    console.log("Vetor inicial: [" + vetor.join(", ") + "]");
+
+    for (var i = 1; i < vetor.length; i++) {
+        var chave = vetor[i];
+        var j = i - 1;
+        console.log("Chave para inserção: " + chave);
+
+        while (j >= 0 && vetor[j] < chave) {
+            vetor[j + 1] = vetor[j];
+            j--;
+            console.log("  Movendo: [" + vetor.join(", ") + "]");
+        }
+        vetor[j + 1] = chave;
+        console.log("Vetor após inserir " + chave + ": [" + vetor.join(", ") + "]");
+    }
+    console.log("Resultado final: [" + vetor.join(", ") + "]");
+    return vetor;
+}
+
+// ---------- Vetores de teste ----------
+var melhorCaso = [1, 10, 13, 14, 29, 37];
+var casoMedio  = [29, 10, 14, 37, 13, 1];
+var piorCaso   = [37, 29, 14, 13, 10, 1];
+
+var vetores = {
+    "Melhor caso": melhorCaso,
+    "Caso médio": casoMedio,
+    "Pior caso": piorCaso
+};
+
+// ---------- Executa ----------
+for (var nome in vetores) {
+    if (vetores.hasOwnProperty(nome)) {
+        console.log("\n--- " + nome + " ---");
+        selectionSort(vetores[nome]);
+        insertionSort(vetores[nome]);
+    }
+}
+</script>
+</body>
+</html>
